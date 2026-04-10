@@ -168,6 +168,12 @@ def test_update_user__validation_error(client: TestClient, user_id: UUID, user_u
     assert response.status_code == HTTP_400_BAD_REQUEST
 
 
+def test_user_update_model_omits_unspecified_fields() -> None:
+    user_update = UserUpdate(first_name="Jane")
+
+    assert user_update.model_dump(exclude_unset=True) == {"first_name": "Jane"}
+
+
 def test_delete_user(client: TestClient, user_id: UUID, mocker: MockerFixture) -> None:
     # Arrange
     mocker.patch.object(
